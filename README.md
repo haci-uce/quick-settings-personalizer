@@ -1,12 +1,17 @@
 # Quick Settings Personalizer (GNOME Shell Extension)
 
-A GNOME Shell extension (**GNOME 45–50**) for customizing the Quick Settings panel layout and visibility.
+A GNOME Shell extension (**GNOME 45–50**) that lets you customize the Quick Settings panel's items, column count, and width.
 
 ## Features
 
-- Hide unwanted toggles, sliders, and system buttons in the Quick Settings menu.
-- Customize the number of grid columns and overall panel width via the preferences window (`prefs.js`).
-- Supports both `user` and `unlock-dialog` session modes cleanly while guarding locked-state updates.
+- **Hide Toggles, Sliders & System Buttons:** Individually hide Quick Settings items and top-row system buttons while restoring their original visibility state when disabled.
+- **Custom Grid Layout:** Adjust the number of toggle columns (1–5) and set a custom panel width in pixels.
+- **Lock-Screen Aware:** Supports `user` and `unlock-dialog` session modes cleanly while skipping settings writes when the screen is locked.
+- **One-Click Reset:** Restore layout and visibility settings to GNOME defaults from the preferences window.
+
+## Compatibility
+
+- GNOME Shell **45, 46, 47, 48, 49, 50**
 
 ## Installation
 
