@@ -59,6 +59,7 @@ export default class QuickSettingsPersonalizer extends Extension {
             this._settings.connect('changed::columns', () => this._applyLayout()),
             this._settings.connect('changed::panel-width', () => this._applyLayout()),
         ];
+        this._sessionModeId = Main.sessionMode.connect('updated', () => this._queueApply());
 
         this._applyAll();
     }
@@ -70,6 +71,10 @@ export default class QuickSettingsPersonalizer extends Extension {
         }
         this._gridSignals.forEach(id => this._grid.disconnect(id));
         this._settingsSignals.forEach(id => this._settings.disconnect(id));
+        if (this._sessionModeId) {
+            Main.sessionMode.disconnect(this._sessionModeId);
+            this._sessionModeId = 0;
+        }
 
         for (const h of this._hidden.values())
             h.restore();
@@ -138,6 +143,8 @@ export default class QuickSettingsPersonalizer extends Extension {
     }
 
     _publishAvailable() {
+        if (Main.sessionMode.isLocked)
+            return;
         const list = this._entries().map(([id, , label]) =>
             `${id}\t${String(label).replace(/[\t\n]/g, ' ')}`);
         const old = this._settings.get_strv('available-items');

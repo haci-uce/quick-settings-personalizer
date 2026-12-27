@@ -3,6 +3,7 @@
   "name": "Quick Settings Personalizer",
   "description": "Personalize the Quick Settings panel: hide toggles, sliders and system buttons, change the number of columns and the panel width.",
   "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "session-modes": ["user", "unlock-dialog"],
   "settings-schema": "org.gnome.shell.extensions.quick-settings-personalizer",
   "version": 1
 }
