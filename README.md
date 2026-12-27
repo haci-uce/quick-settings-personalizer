@@ -18,11 +18,8 @@ A GNOME Shell extension (**GNOME 45–50**) that lets you customize the Quick Se
 Run in a terminal:
 
 ```bash
-git clone https://github.com/haci-uce/quick-settings-personalizer.git
-cd quick-settings-personalizer
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/quick-settings-personalizer@haci"
-mkdir -p "$EXT_DIR"
-cp -r ./* "$EXT_DIR/"
+git clone https://github.com/haci-uce/quick-settings-personalizer.git "$EXT_DIR"
 glib-compile-schemas "$EXT_DIR/schemas"
 gnome-extensions enable quick-settings-personalizer@haci
 ```
